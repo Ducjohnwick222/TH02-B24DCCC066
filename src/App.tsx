@@ -1,26 +1,29 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import ThoiTiet from "./Baitap2/thoitiet";
+import SinhVien from "./Baitap2/sinhvien";
+import ChiTietSinhVien from "./Baitap2/chitietsinhvien";
+import TinTuc from "./Baitap2/tintuc";
 
-function App() {
+const App: React.FC = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="p-5">
+        <nav className="mb-5 space-x-4">
+          <Link to="/" className="text-blue-600">Thời tiết</Link>
+          <Link to="/sinhvien" className="text-blue-600">Sinh viên</Link>
+          <Link to="/tintuc" className="text-blue-600">Tin tức</Link>
+        </nav>
+
+        <Routes>
+          <Route path="/" element={<ThoiTiet />} />
+          <Route path="/sinhvien" element={<SinhVien />} />
+          <Route path="/sinhvien/:id" element={<ChiTietSinhVien />} />
+          <Route path="/tintuc" element={<TinTuc />} />
+        </Routes>
+      </div>
+    </Router>
   );
-}
+};
 
 export default App;
